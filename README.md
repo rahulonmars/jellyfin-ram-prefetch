@@ -113,6 +113,8 @@ All settings live in `/etc/jellyfin-ram-prefetch.env` (override path with `ENV_F
 | `POLL_SEC` | `5` | Seconds between Jellyfin `/Sessions` polls. |
 | `CHUNK_MIB` | `4` | Sequential read chunk size in MiB. |
 | `CACHE_TTL_HOURS` | `6` | Dedup window so the same file isn't re-read on pause/resume. |
+| `NEXT_EP_ENABLED` | `1` | Prefetch the next TV episode automatically before the current one ends. |
+| `NEXT_EP_THRESHOLD` | `0.75` | Playback progress fraction (`0.75` = 75%) that triggers next-episode prefetch. |
 
 ### Path mapping example (Proxmox LXC / Docker)
 
