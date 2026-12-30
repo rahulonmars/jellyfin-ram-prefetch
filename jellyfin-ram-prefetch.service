@@ -1,0 +1,16 @@
+[Unit]
+Description=Prefetch active Jellyfin HDD playback into Linux RAM page cache
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/jellyfin-ram-prefetch.py
+Nice=15
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
